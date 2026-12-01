@@ -9,6 +9,7 @@ int n = 0;
 int pTurn = 0; //which players turn is it
 int dieRoll();
 int updtPosition(int& position);
+void propHandle(Player& player, Place place);
 
 enum eType {
 	property, tax,comminty_chest, railroad, utility, chance, 
@@ -33,7 +34,7 @@ constexpr int z = 5;
 Player players[5];
 
 class Place {
-public:
+public: 
 	std::string title;
 	eType type;
 	int price = 0;
@@ -128,9 +129,11 @@ int main() {
 	while (true) //main-loop
 	{
 		pTurn = pTurn%4;
+		pTurn++;
 		std::cout << "\n\nTurn of player : " << pTurn << "\n";
-		//players[pTurn-1].turn(players[pTurn - 1]);
-		std::cout << "Position = " << players[pTurn].pos << "\n\n";
+		//players[pTurn-1].turn();
+		//std::cout << "Position = " << players[pTurn].pos << "\n\n";
+		action(players[pTurn]);
 		if (pTurn>=4) {
 			break;
 		}
@@ -158,5 +161,16 @@ void action(Player& player) {
 	player.turn();
 	Place place;
 	std::cout << player.name << " landed on : " << place.title;
+	switch (place.type) {
+	case property:
+		propHandle(players[pTurn], place);
+	}
+}
+void propHandle(Player& player, Place place) {
+	//if property.owner == player[0] start bidding
+	// place.rent
+	//ask want to sell...
+	//if yes change the place.owner
+	//wants to upgrade. if possible then change the place.rent place.price
 
 }

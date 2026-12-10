@@ -9,12 +9,8 @@ int n = 0;
 int pTurn = 0; //which players turn is it
 int dieRoll();
 int updtPosition(int& position);
-void propHandle(Player& player, Place place);
-
-enum eType {
-	property, tax,comminty_chest, railroad, utility, chance, 
-};
-
+//void propHandle(Player& player, Place place);
+enum eType {property, tax,comminty_chest, railroad, utility, chance};
 class Player { //class name with capital 'P'
 public:
 	int id;
@@ -136,7 +132,8 @@ void propertyManagementMenu(Player& player, Player players[],
 
 
 
-void action(Player& player, Place& place);
+//void action(Player& player, Place& place);
+void action(Player& player, Place board[], Player allPlayers[], int playerIndex);
 
 int main() {
 	std::srand(static_cast<unsigned int>(time(0)));//seeding srand
@@ -226,26 +223,21 @@ int dieRoll() {//simply returns the final sum, after checking three times same c
 int updtPosition(int& position) {	
 	return ((position + dieRoll()) % 40);
 }
-void action(Player& player, Place board[],
-	Player allPlayers[], int playerIndex)
+void action(Player& player, Place board[], Player allPlayers[], int playerIndex)
 {
 	player.turn();
-
 	Place& landedPlace = board[player.pos];
-
 	std::cout << "\n" << player.name
 		<< " landed on: " << landedPlace.title << "\n";
-
 	if (isPurchasable(landedPlace))
 	{
-		propHandle(player, landedPlace, allPlayers,
-			board, playerIndex, lastDiceTotal);
+		/*propHandle(player, landedPlace, allPlayers,
+			board, playerIndex, lastDiceTotal);*/
 	}
 
 	propertyManagementMenu(player, allPlayers,
 		board, playerIndex);
 }
-
 void setStreet(Place board[], int pos, int price,
 	std::string color, int r0, int r1,
 	int r2, int r3, int r4, int rh)
@@ -268,8 +260,6 @@ void setStreet(Place board[], int pos, int price,
 	board[pos].hotel = false;
 	board[pos].mortgaged = false;
 }
-
-
 void setupPropertyData(Place board[])
 {
 	// BROWN
@@ -407,10 +397,7 @@ bool isPurchasable(Place& place)
 		place.type == eType::utility
 		);
 }
-
-
-void buyProperty(Player& player, Place& place,
-	Player players[])
+void buyProperty(Player& player, Place& place, Player players[])
 {
 	if (place.owner.id != 0)
 	{
@@ -449,8 +436,6 @@ int countRailroads(Place board[], int ownerID)
 
 	return count;
 }
-
-
 int countUtilities(Place board[], int ownerID)
 {
 	int count = 0;
@@ -466,10 +451,7 @@ int countUtilities(Place board[], int ownerID)
 
 	return count;
 }
-
-
-bool ownsFullColorGroup(Place board[], int ownerID,
-	std::string color)
+bool ownsFullColorGroup(Place board[], int ownerID, std::string color)
 {
 	int totalProperties = 0;
 	int ownedProperties = 0;
@@ -491,10 +473,7 @@ bool ownsFullColorGroup(Place board[], int ownerID,
 	return (totalProperties > 0 &&
 		totalProperties == ownedProperties);
 }
-
-
-int calculateRent(Place board[], int pos,
-	int diceTotal)
+int calculateRent(Place board[], int pos, int diceTotal)
 {
 	Place& property = board[pos];
 
@@ -567,8 +546,7 @@ int calculateRent(Place board[], int pos,
 
 	return 0;
 }
-void payRent(Player& player, Place& place,
-	Player players[], Place board[], int diceTotal)
+void payRent(Player& player, Place& place, Player players[], Place board[], int diceTotal)
 {
 	int ownerID = place.owner.id;
 
@@ -693,8 +671,7 @@ void auctionProperty(Place& place, Player players[])
 		std::cout << "Winning bid: $" << highestBid << "\n";
 	}
 }
-void mortgageProperty(Player& player, Place board[],
-	int playerIndex)
+void mortgageProperty(Player& player, Place board[], int playerIndex)
 {
 	int boardPos;
 
@@ -749,8 +726,7 @@ void mortgageProperty(Player& player, Place board[],
 	std::cout << property.title << " has been mortgaged.\n";
 	std::cout << "You received $" << mortgageValue << ".\n";
 }
-void unmortgageProperty(Player& player, Place board[],
-	int playerIndex)
+void unmortgageProperty(Player& player, Place board[], int playerIndex)
 {
 	int boardPos;
 
@@ -798,8 +774,7 @@ void unmortgageProperty(Player& player, Place board[],
 	std::cout << property.title << " is now unmortgaged.\n";
 	std::cout << "You paid $" << payment << ".\n";
 }
-void tradeProperties(Player& player, Player players[],
-	Place board[], int playerIndex)
+void tradeProperties(Player& player, Player players[], Place board[], int playerIndex)
 {
 	int otherID;
 
@@ -947,8 +922,7 @@ void tradeProperties(Player& player, Player players[],
 	std::cout << "Other player's remaining cash: $"
 		<< otherPlayer.cash << "\n";
 }
-void propertyManagementMenu(Player& player, Player players[],
-	Place board[], int playerIndex)
+void propertyManagementMenu(Player& player, Player players[], Place board[], int playerIndex)
 {
 	int choice;
 
